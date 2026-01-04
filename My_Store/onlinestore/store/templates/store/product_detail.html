@@ -1,0 +1,100 @@
+{% extends 'store/base.html' %}
+
+{% block title %}{{ product.name }} - TechStore{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'product_list' %}">Товары</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <!-- Изображение товара -->
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="product-img">
+                    <i class="fas fa-laptop fa-10x text-secondary"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Информация о товаре -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title mb-3">{{ product.name }}</h2>
+
+                    <div class="mb-4">
+                        <span class="h3 text-primary">{{ product.price }} ₽</span>
+                    </div>
+
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="40%">Категория:</th>
+                            <td>{{ product.category.name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Наличие:</th>
+                            <td>
+                                {% if product.is_available %}
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check me-1"></i>В наличии ({{ product.stock }} шт.)
+                                </span>
+                                {% else %}
+                                <span class="badge bg-danger">
+                                    <i class="fas fa-times me-1"></i>Нет в наличии
+                                </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Код товара:</th>
+                            <td>{{ product.id }}</td>
+                        </tr>
+                    </table>
+
+                    <div class="mt-4">
+                        {% if product.is_available %}
+                        <button class="btn btn-success btn-lg w-100 mb-3 add-to-cart"
+                                data-product-id="{{ product.id }}"
+                                data-product-name="{{ product.name }}">
+                            <i class="fas fa-cart-plus me-2"></i>Добавить в корзину
+                        </button>
+                        {% else %}
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Товар временно отсутствует на складе
+                        </div>
+                        {% endif %}
+
+                        <div class="d-grid gap-2">
+                            <a href="{% url 'product_list' %}" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-2"></i>Вернуться к списку
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Описание товара -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title mb-3">Описание</h4>
+                    <p class="card-text">
+                        Подробное описание товара, технические характеристики и особенности.
+                        Здесь будет размещена информация о товаре, его преимуществах и спецификациях.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'store/base.html' %}
+
+{% block title %}Страница не найдена - TechStore{% endblock %}
+
+{% block content %}
+<div class="container text-center py-5">
+    <h1 class="display-1 text-danger">404</h1>
+    <h2 class="mb-4">Страница не найдена</h2>
+    <p class="lead mb-4">Запрошенная страница не существует или была перемещена.</p>
+    <a href="{% url 'store:home' %}" class="btn btn-primary btn-lg">
+        Вернуться на главную
+    </a>
+</div>
+{% endblock %}
